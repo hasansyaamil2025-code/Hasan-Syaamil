@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portofolio Aplikasi Komputer - Hasan</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+header {
+    background: linear-gradient(135deg, #0f172a, #134e4a);
+    text-align: center;
+    padding: 75px 20px;
+    border-bottom: 1px solid #334155;
+}
+
+header h1 {
+    font-size: clamp(28px, 5vw, 45px);
+    margin: 20px 0;
+}
+
+header p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin: 6px;
+}
+
+.label {
+    color: #5eead4;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+main {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    transition: transform .25s, border-color .25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #2dd4bf;
+}
+
+.card small {
+    color: #5eead4;
+    font-weight: bold;
+}
+
+.card h2 {
+    font-size: 22px;
+}
+
+.card p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.7;
+    flex-grow: 1;
+}
+
+a.button {
+    display: block;
+    background: #14b8a6;
+    color: #042f2e;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 9px;
+    margin-top: 10px;
+    transition: background .2s;
+}
+
+a.button:hover {
+    background: #5eead4;
+}
+
+a.secondary {
+    background: transparent;
+    border: 1px solid #475569;
+    color: #cbd5e1;
+}
+
+a.secondary:hover {
+    background: #334155;
+}
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    color: #94a3b8;
+    border-top: 1px solid #334155;
+    font-size: 14px;
+}
+
+footer a {
+    color: #5eead4;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="label">ACADEMIC PORTFOLIO</div>
+    <h1>Portofolio Aplikasi Komputer</h1>
+    <p><strong>Hasan Syaamil Mustaqim</strong></p>
+    <p>NIM: 25030630097</p>
+    <p>Matematika S1 | Universitas Negeri Yogyakarta</p>
+</header>
+
+<main>
+    <h1>Kumpulan Tugas EMT</h1>
+    <p class="subtitle">
+        Dokumentasi pembelajaran Euler Math Toolbox,
+        LaTeX dan komputasi matematika.
+    </p>
+
+    <div class="grid" id="tugas"></div>
+</main>
+
+<footer>
+    Tugas Akhir Semester Aplikasi Komputer
+    <br><br>
+    Universitas Negeri Yogyakarta
+    <br><br>
+    <a href="https://github.com/hasansyaamil2025-code/Hasan"
+       target="_blank" rel="noopener">
+        Repository GitHub
+    </a>
+</footer>
+
+<script>
+const materi = [
+    ["Pengenalan EMT",
+     "Pengenalan perangkat lunak Euler Math Toolbox."],
+
+    ["Aljabar",
+     "Operasi aljabar, persamaan, matriks dan vektor."],
+
+    ["Plot 2D",
+     "Visualisasi fungsi dan grafik dua dimensi."],
+
+    ["Plot 3D",
+     "Visualisasi permukaan dan grafik tiga dimensi."],
+
+    ["Kalkulus",
+     "Limit, turunan, integral dan analisis fungsi."],
+
+    ["Geometri",
+     "Visualisasi dan perhitungan objek geometri."],
+
+    ["Statistika",
+     "Pengolahan, analisis dan visualisasi data."]
+];
+
+document.getElementById("tugas").innerHTML =
+    materi.map((item, i) => {
+        const file =
+            `TugasApkom${i + 2}_Hasan25030630097`;
+
+        return `
+            <article class="card">
+                <small>TUGAS ${i + 1}</small>
+                <h2>${item[0]}</h2>
+                <p>${item[1]}</p>
+
+                <a class="button"
+                   href="./${file}.pdf"
+                   target="_blank" rel="noopener">
+                   Lihat Tugas PDF
+                </a>
+
+                <a class="button secondary"
+                   href="./${file}.en" download>
+                   Unduh Notebook EMT
+                </a>
+
+                <a class="button secondary"
+                   href="./${file}.tex" download>
+                   Unduh LaTeX
+                </a>
+            </article>
+        `;
+    }).join("");
+</script>
+
+</body>
+</html>
